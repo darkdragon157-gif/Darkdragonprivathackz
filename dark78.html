@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DARK DRAGON PRIVATE HACK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#0f0;font-family:monospace;overflow:hidden}
+canvas{position:fixed;inset:0;z-index:-1}
+
+/* common */
+.center{height:100vh;display:flex;align-items:center;justify-content:center}
+.box{
+  width:330px;background:rgba(0,0,0,.75);
+  border:1px solid #0f0;box-shadow:0 0 20px #0f0;
+  padding:20px;border-radius:10px;text-align:center
+}
+h2{
+  color:#00ff99;text-shadow:0 0 10px #00ff99;
+  animation:glitch 1.5s infinite
+}
+@keyframes glitch{
+  0%{text-shadow:2px 0 red,-2px 0 cyan}
+  50%{text-shadow:-2px 0 red,2px 0 cyan}
+  100%{text-shadow:2px 0 red,-2px 0 cyan}
+}
+a,button{
+  display:block;width:100%;padding:10px;margin:8px 0;
+  background:#000;color:#0f0;border:1px solid #0f0;border-radius:6px;
+  font-weight:bold;text-decoration:none
+}
+button:hover{background:#0f0;color:#000}
+input{
+  width:100%;padding:10px;margin:6px 0;
+  background:#000;color:#0f0;border:1px solid #0f0;border-radius:6px
+}
+
+/* panel */
+#panel{display:none;padding:10px}
+.timer{text-align:center;color:#0ff;text-shadow:0 0 8px #0ff;margin:4px 0}
+.bet{
+  text-align:center;font-size:26px;font-weight:bold;margin:12px 0;
+  animation:blink 1s infinite
+}
+@keyframes blink{50%{opacity:.6}}
+.red{color:red;text-shadow:0 0 8px red}
+.green{color:lime;text-shadow:0 0 8px lime}
+.blue{color:#00aaff;text-shadow:0 0 8px #00aaff}
+.orange{color:orange;text-shadow:0 0 8px orange}
+.history{
+  background:rgba(0,0,0,.7);border:1px solid #0f0;
+  padding:10px;border-radius:8px
+}
+
+/* top-right circle */
+.circle{
+  position:fixed;top:10px;right:10px;width:44px;height:44px;
+  border-radius:50%;border:2px solid #0f0;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 15px #0f0;cursor:pointer
+}
+
+/* calc page */
+#calcPage{display:none;height:100vh;padding:20px}
+</style>
+</head>
+
+<body>
+<canvas id="matrix"></canvas>
+
+<!-- LOGIN -->
+<div class="center" id="loginPage">
+  <div class="box">
+    <h3>To buy a private key, join Telegram</h3>
+    <a href="https://t.me/+tc4n07NHX_kyNGY1" target="_blank">Join Telegram</a>
+    <input id="keyInput" placeholder="Enter Key">
+    <button onclick="login()">LOGIN</button>
+    <div id="msg"></div>
+  </div>
+</div>
+
+<!-- PANEL -->
+<div id="panel">
+  <h2>DARK DRAGON PRIVATE HACK</h2>
+  <div class="timer">🇮🇳 IST TIME: <span id="ist"></span></div>
+  <div class="timer">⏱ 1 MIN TIMER: <span id="t1">60</span>s</div>
+  <div class="bet" id="bet"></div>
+  <div class="history" id="history"></div>
+  <div class="circle" onclick="openCalc()">⚙</div>
+</div>
+
+<!-- CALCULATOR -->
+<div id="calcPage">
+  <h2>PERIOD CALCULATOR</h2>
+  <input id="p" placeholder="Enter last 3 periods (e.g. 123)">
+  <button onclick="calc()">CHECK</button>
+  <div id="result"></div>
+  <button onclick="back()">⬅ BACK</button>
+</div>
+
+<script>
+/* ===== LOGIN (KEY FIXED) ===== */
+function login(){
+  if(keyInput.value === "BLACK99"){
+    loginPage.style.display="none";
+    panel.style.display="block";
+  }else{
+    msg.innerText="❌ Invalid Key";
+  }
+}
+
+/* ===== IST CLOCK ===== */
+setInterval(()=>{
+  ist.innerText = new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"});
+},1000);
+
+/* ===== BET LOGIC ===== */
+const bets=["SMALL,RED","SMALL,GREEN","BIG,RED","BIG,GREEN"];
+let hist=[], sec=60;
+
+setInterval(()=>{
+  sec--;
+  if(sec<=0){sec=60; newBet();}
+  t1.innerText=sec;
+},1000);
+
+function newBet(){
+  const b=bets[Math.floor(Math.random()*bets.length)];
+  const s=b.replace("RED","<span class='red'>RED</span>")
+           .replace("GREEN","<span class='green'>GREEN</span>")
+           .replace("BIG","<span class='orange'>BIG</span>")
+           .replace("SMALL","<span class='blue'>SMALL</span>");
+  bet.innerHTML=s;
+  hist.unshift(s); if(hist.length>10) hist.pop();
+  history.innerHTML=hist.join("<br>");
+}
+newBet();
+
+/* ===== CALC NAV ===== */
+function openCalc(){panel.style.display="none"; calcPage.style.display="block";}
+function back(){calcPage.style.display="none"; panel.style.display="block";}
+
+/* ===== CALCULATOR ===== */
+function calc(){
+  let sum=[...p.value].reduce((a,b)=>a+ +b,0);
+  while(sum>9) sum=[...(""+sum)].reduce((a,b)=>a+ +b,0);
+  const map={0:"0,2",1:"1,3",2:"2,4",3:"1,3",4:"4,0",5:"5,7",6:"6,8",7:"7,9",8:"6,8",9:"5,9"};
+  result.innerHTML="RESULT → "+map[sum].split(",").map(n=>
+    [0,2,4,6,8].includes(+n)
+      ? `<span class='red'>${n}</span>`
+      : `<span class='green'>${n}</span>`
+  ).join(" , ");
+}
+
+/* ===== MATRIX RAIN ===== */
+const c=document.getElementById("matrix"), ctx=c.getContext("2d");
+function resize(){c.width=innerWidth; c.height=innerHeight;}
+resize(); addEventListener("resize",resize);
+const letters="01", font=16;
+let cols=Math.floor(c.width/font), drops=Array(cols).fill(1);
+setInterval(()=>{
+  ctx.fillStyle="rgba(0,0,0,.05)";
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle="#0f0"; ctx.font=font+"px monospace";
+  for(let i=0;i<drops.length;i++){
+    const t=letters[Math.random()<.5?0:1];
+    ctx.fillText(t,i*font,drops[i]*font);
+    if(drops[i]*font>c.height && Math.random()>.95) drops[i]=0;
+    drops[i]++;
+  }
+},33);
+</script>
+</body>
+</html>
